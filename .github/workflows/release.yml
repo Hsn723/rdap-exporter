@@ -15,3 +15,5 @@ jobs:
   release:
     uses: hsn723/actions/.github/workflows/release.yml@c50290a364a03bbea5489416c230ffd60e1dbbe8 # v1.0.53
     secrets: inherit
+    with:
+      upload-image-sbom: false
