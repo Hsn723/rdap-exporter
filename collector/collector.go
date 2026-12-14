@@ -108,9 +108,17 @@ func collectRdapInfo(ctx context.Context, e *RdapExporter, domain config.Domain)
 		e.logger.Error("RDAP response is not a domain object", "domain", domain.Name)
 		return
 	}
+	normalizedStatuses := map[string]int{}
 	for _, rawStatus := range data.Status {
 		status := normalizeLabel(rawStatus)
-		e.domainStatuses.WithLabelValues(domain.Name, status).Set(1)
+		normalizedStatuses[status] = 1
+	}
+	for status, reset := range knownStatuses {
+		if val, exists := normalizedStatuses[status]; exists {
+			e.domainStatuses.WithLabelValues(domain.Name, status).Set(float64(val))
+		} else {
+			e.domainStatuses.WithLabelValues(domain.Name, status).Set(float64(reset))
+		}
 	}
 	for _, event := range data.Events {
 		date, err := time.Parse(time.RFC3339, event.Date)
