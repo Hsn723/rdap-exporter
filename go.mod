@@ -3,7 +3,7 @@ module github.com/hsn723/rdap-exporter
 go 1.26.7
 
 require (
-	github.com/onsi/gomega v1.46.0
+	github.com/onsi/gomega v1.47.0
 	github.com/openrdap/rdap v0.10.2
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/common v0.74.0
